@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Vale — an open world crossing</title>
+<style>
+/* hallmark · genre: playful · theme: parchment-and-copper vale atlas · signature: the route ribbon
+   critique: HUD chrome stays quiet so the painted world and its landmarks carry every screen */
+:root{
+  --ink:#2b2118; --parchment:#f3e5c3; --parchment-deep:#e2c892; --copper:#b0622a;
+  --copper-bright:#e08a3c; --moss:#4a6b3a; --river:#3d7a8c; --night:#1d2733;
+  --panel:rgba(43,33,24,.82); --panel-edge:rgba(243,229,195,.55); --text-on-panel:#f7ecd2;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--font-body)}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--night)}
+canvas#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 180px rgba(20,14,8,.45)}
+button{font-family:var(--font-body);cursor:pointer}
+button:focus-visible{outline:3px solid var(--copper-bright);outline-offset:2px}
+#title-card{
+  position:absolute;left:50%;top:8%;transform:translateX(-50%);text-align:center;pointer-events:none;
+  color:var(--parchment);text-shadow:0 2px 18px rgba(0,0,0,.65);transition:opacity .6s ease;
+}
+#title-card h1{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,5.2vw,64px);margin:0;letter-spacing:.01em;overflow-wrap:break-word;min-width:0}
+#title-card p{margin:.35em 0 0;font-size:clamp(13px,1.5vw,17px);color:var(--parchment-deep)}
+#title-card.hidden{opacity:0}
+#help-bar{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);pointer-events:none;
+  background:var(--panel);border:1px solid var(--panel-edge);border-radius:999px;
+  color:var(--text-on-panel);padding:7px 18px;font-size:13px;white-space:nowrap;
+}
+#help-bar b{color:var(--copper-bright);font-weight:600}
+@media (prefers-reduced-motion:reduce){#title-card{transition:none}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lanternfall Vale open world game">
+  <canvas id="world" width="1280" height="800"></canvas>
+  <div id="vignette"></div>
+  <div id="title-card">
+    <h1>Lanternfall Vale</h1>
+    <p>Cross the vale on foot, by sail-cart and by boat. Keep every lantern lit.</p>
+  </div>
+  <div id="help-bar"><b>WASD</b> walk &nbsp; <b>Shift</b> run &nbsp; <b>E</b> talk / ride &nbsp; <b>Click</b> lantern swing &nbsp; <b>M</b> map &nbsp; <b>Tab</b> quest ledger</div>
+</main>
+<script type="module" src="./src/lanternRoadMain.js"></script>
+</body>
+</html>
